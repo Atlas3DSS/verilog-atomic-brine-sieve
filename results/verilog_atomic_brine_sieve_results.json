@@ -1,0 +1,261 @@
+{
+  "schema": "verilog_atomic_brine_sieve/v1",
+  "preregistration_sha256": "9a2f9b2f48a9b92b1bdfa73222f48f4ce98b83578f250b312887956a571dfd80",
+  "certifies_zero_unknowns": false,
+  "VB_H1_post_ashenhurst_taxonomy": {
+    "n_primitives": 10,
+    "correct": 10,
+    "accuracy_pct": 100.0,
+    "rows": [
+      {
+        "name": "SHEFFER_NAND2",
+        "n_vars": 2,
+        "active_support": 2,
+        "ashenhurst_min_mu": 2,
+        "post_universal_alone": true,
+        "post_linear": false,
+        "post_monotone": false,
+        "expected": "ELEMENTAL_UNIVERSAL",
+        "predicted": "ELEMENTAL_UNIVERSAL",
+        "correct": true,
+        "note": "Peirce 1880 / Sheffer 1913"
+      },
+      {
+        "name": "PEIRCE_NOR2",
+        "n_vars": 2,
+        "active_support": 2,
+        "ashenhurst_min_mu": 2,
+        "post_universal_alone": true,
+        "post_linear": false,
+        "post_monotone": false,
+        "expected": "ELEMENTAL_UNIVERSAL",
+        "predicted": "ELEMENTAL_UNIVERSAL",
+        "correct": true,
+        "note": "Peirce 1880"
+      },
+      {
+        "name": "SHANNON_MUX21",
+        "n_vars": 3,
+        "active_support": 3,
+        "ashenhurst_min_mu": 3,
+        "post_universal_alone": false,
+        "post_linear": false,
+        "post_monotone": false,
+        "expected": "ELEMENTAL_IRREDUCIBLE",
+        "predicted": "ELEMENTAL_IRREDUCIBLE",
+        "correct": true,
+        "note": "Shannon 1949 cofactor (mu=3)"
+      },
+      {
+        "name": "VON_NEUMANN_MAJ3",
+        "n_vars": 3,
+        "active_support": 3,
+        "ashenhurst_min_mu": 3,
+        "post_universal_alone": false,
+        "post_linear": false,
+        "post_monotone": true,
+        "expected": "ELEMENTAL_IRREDUCIBLE",
+        "predicted": "ELEMENTAL_IRREDUCIBLE",
+        "correct": true,
+        "note": "von Neumann 1956 TMR voter (mu=3)"
+      },
+      {
+        "name": "ROTHAUS_BENT4",
+        "n_vars": 4,
+        "active_support": 4,
+        "ashenhurst_min_mu": 2,
+        "post_universal_alone": false,
+        "post_linear": false,
+        "post_monotone": false,
+        "expected": "ELEMENTAL_NONLINEAR",
+        "predicted": "ELEMENTAL_NONLINEAR",
+        "correct": true,
+        "note": "Rothaus 1976 maximally nonlinear bent"
+      },
+      {
+        "name": "DISGUISED_THRESH34",
+        "n_vars": 4,
+        "active_support": 4,
+        "ashenhurst_min_mu": 3,
+        "post_universal_alone": false,
+        "post_linear": false,
+        "post_monotone": true,
+        "expected": "ELEMENTAL_IRREDUCIBLE",
+        "predicted": "ELEMENTAL_IRREDUCIBLE",
+        "correct": true,
+        "note": "Disguised 3-of-4 threshold funct (mu=3 across ALL cuts!)"
+      },
+      {
+        "name": "DISGUISED_EXACT2_4",
+        "n_vars": 4,
+        "active_support": 4,
+        "ashenhurst_min_mu": 3,
+        "post_universal_alone": false,
+        "post_linear": false,
+        "post_monotone": false,
+        "expected": "ELEMENTAL_IRREDUCIBLE",
+        "predicted": "ELEMENTAL_IRREDUCIBLE",
+        "correct": true,
+        "note": "Symmetric weight-2 parity-like funct (mu=3)"
+      },
+      {
+        "name": "DECOMP_CASCADE_4",
+        "n_vars": 4,
+        "active_support": 4,
+        "ashenhurst_min_mu": 2,
+        "post_universal_alone": false,
+        "post_linear": false,
+        "post_monotone": false,
+        "expected": "DECOMPOSABLE_FUNCTIONAL",
+        "predicted": "DECOMPOSABLE_FUNCTIONAL",
+        "correct": true,
+        "note": "Ashenhurst mu=2 cascade"
+      },
+      {
+        "name": "DECOMP_GUARD_MUX4",
+        "n_vars": 4,
+        "active_support": 4,
+        "ashenhurst_min_mu": 2,
+        "post_universal_alone": false,
+        "post_linear": false,
+        "post_monotone": false,
+        "expected": "DECOMPOSABLE_FUNCTIONAL",
+        "predicted": "DECOMPOSABLE_FUNCTIONAL",
+        "correct": true,
+        "note": "Toggle-gated MUX (mu=2)"
+      },
+      {
+        "name": "REDUNDANT_DUMMY4",
+        "n_vars": 4,
+        "active_support": 3,
+        "ashenhurst_min_mu": 2,
+        "post_universal_alone": false,
+        "post_linear": false,
+        "post_monotone": true,
+        "expected": "DECOMPOSABLE_FUNCTIONAL",
+        "predicted": "DECOMPOSABLE_FUNCTIONAL",
+        "correct": true,
+        "note": "x3 dead + x0&(x1|x2) (mu=2)"
+      }
+    ],
+    "pass": true
+  },
+  "VB_H2_quine_mccluskey_brine_collapse": {
+    "n_disguised_functionals": 4,
+    "mean_literal_reduction_pct": 60.0,
+    "total_legal_state_errors": 0,
+    "cases": [
+      {
+        "name": "SCHMITT_GUARDED_DISPATCH",
+        "literals_without_brine": 12,
+        "literals_with_brine": 5,
+        "literal_reduction_pct": 58.33,
+        "legal_state_errors": 0,
+        "n_brine_forbidden_states": 5,
+        "unguarded_silent_brine_leaks": 5,
+        "guarded_silent_brine_leaks": 0
+      },
+      {
+        "name": "UMLAUT_PEEL_CONTROL",
+        "literals_without_brine": 6,
+        "literals_with_brine": 2,
+        "literal_reduction_pct": 66.67,
+        "legal_state_errors": 0,
+        "n_brine_forbidden_states": 9,
+        "unguarded_silent_brine_leaks": 9,
+        "guarded_silent_brine_leaks": 0
+      },
+      {
+        "name": "NOISE_CUBE_ONEHOT_PRIORITY",
+        "literals_without_brine": 8,
+        "literals_with_brine": 2,
+        "literal_reduction_pct": 75.0,
+        "legal_state_errors": 0,
+        "n_brine_forbidden_states": 11,
+        "unguarded_silent_brine_leaks": 10,
+        "guarded_silent_brine_leaks": 0
+      },
+      {
+        "name": "PLUTO_CHARON_VL_SYNC_GATE",
+        "literals_without_brine": 10,
+        "literals_with_brine": 6,
+        "literal_reduction_pct": 40.0,
+        "legal_state_errors": 0,
+        "n_brine_forbidden_states": 8,
+        "unguarded_silent_brine_leaks": 4,
+        "guarded_silent_brine_leaks": 0
+      }
+    ],
+    "pass": true
+  },
+  "VB_H3_npn222_and_vl_bytecode": {
+    "exact_npn_4var_classes": 222,
+    "lut_counts_3_verified_circuits": {
+      "OP_UMLAUT_FOLD_UM_T4": 8,
+      "NOISE_CUBE_VISOR_NC_H4": 14,
+      "ATOMIC_BRINE_SIEVE_VB_H3": 6
+    },
+    "total_lut4_3_circuits": 28,
+    "lossless_vm_bytecode_bytes_all_3": 118,
+    "python_512": {
+      "cases": 512,
+      "checksum": 1756,
+      "toggle_off_viol": 0,
+      "brine_escape_viol": 0,
+      "unverified_escape_viol": 0,
+      "legal_mismatch": 0
+    },
+    "verilog_512": {
+      "cases": 512,
+      "checksum": 1756,
+      "toggle_off_viol": 0,
+      "brine_escape_viol": 0,
+      "unverified_escape_viol": 0,
+      "legal_mismatch": 0
+    },
+    "exact_vm_verilog_parity": true,
+    "yosys_synthesis": {
+      "ice40_sb_lut4": 6,
+      "flip_flops": 0,
+      "cmos2_gates": 22,
+      "hardware_multipliers": 0
+    },
+    "pass": true
+  },
+  "VB_H4_ngram_vs_shannon_wall": {
+    "n_lut4_gates_tested": 510,
+    "structured_unigram_bits_per_lut": 2.583,
+    "shannon_random_unigram_bits_per_lut": 7.066,
+    "structured_bigram_bits_per_lut": 1.225,
+    "shannon_random_bigram_bits_per_lut": 1.901,
+    "structured_lzma_bytes": 180,
+    "shannon_random_lzma_bytes": 572,
+    "structured_compression_savings_pct": 64.71,
+    "shannon_random_compression_savings_pct": -12.16,
+    "structured_over_random_gap_pp": 76.87,
+    "pass": true
+  },
+  "VB_H5_lossy_bitflip_wall": {
+    "bitflips_injected": 1,
+    "corrupted_toggle_off_violations": 120,
+    "cec_exact_mismatches_caught": 120,
+    "cec_catch_rate_pct": 100.0,
+    "pass": true
+  },
+  "VB_H6_unguarded_brine_leak_wall": {
+    "total_forbidden_brine_states_tested": 33,
+    "unguarded_silent_leaks": 28,
+    "unguarded_leak_rate_pct": 84.85,
+    "guarded_silent_leaks": 0,
+    "pass": true
+  },
+  "gates": {
+    "VB_H1": true,
+    "VB_H2": true,
+    "VB_H3": true,
+    "VB_H4": true,
+    "VB_H5": true,
+    "VB_H6": true,
+    "all_6_gates_pass": true
+  }
+}

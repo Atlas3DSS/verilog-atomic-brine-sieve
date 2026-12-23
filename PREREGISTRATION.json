@@ -1,0 +1,48 @@
+{
+  "schema": "verilog_atomic_brine_sieve_preregistration/v1",
+  "registered_utc": "2026-12-23T19:41:00Z",
+  "repo": "Atlas3DSS/verilog-atomic-brine-sieve",
+  "license": "Apache-2.0",
+  "certifies_zero_unknowns": false,
+  "historical_first_finder_lineage": [
+    "George Boole (1854) — An Investigation of the Laws of Thought (Boolean algebra)",
+    "Charles Sanders Peirce (1880) & Henry M. Sheffer (1913) — Single-operator NAND/NOR functional completeness",
+    "George Polya (1937) — Combinatorial enumeration under group symmetry (basis of NPN classes)",
+    "Emil L. Post (1941) — The Two-Valued Iterative Systems of Mathematical Logic (Post's Lattice & 5 maximal clones)",
+    "Claude E. Shannon (1949) Bell Syst. Tech. J. 28:59-98 — Synthesis of Two-Terminal Switching Circuits (NPN-222 & counting incompressibility bound)",
+    "Willard V. Quine (1952) & Edward J. McCluskey (1956) — Exact prime-implicant & don't-care (Brine) logic minimization",
+    "John von Neumann (1956) — Probabilistic Logics (MAJ3 triple-modular redundancy elemental)",
+    "Robert L. Ashenhurst (1957) & H. A. Curtis (1962) — Functional Decomposition of Switching Functions (partition-matrix column multiplicity)",
+    "Oscar S. Rothaus (1976) J. Comb. Theory A — On 'Bent' Functions (maximally nonlinear irreducible Boolean elementals)",
+    "Nuel D. Belnap (1977) — Useful Four-Valued Logic (Belnap (1,1) contradiction / fail-closed guard)",
+    "Randal E. Bryant (1986) IEEE Trans. Comput. — ROBDD canonical equivalence checking",
+    "Kuehlmann, Ganai & Paruthi (2001) / Mishchenko, Chatterjee & Brayton (2006, DAC) — DAG-Aware AIG Rewriting & ABC",
+    "Armin Biere (2007) — The AIGER And-Inverter Graph Binary Format"
+  ],
+  "hypotheses": {
+    "VB_H1_post_ashenhurst_taxonomy": {
+      "claim": "Exact Post's 5-clone lattice classification + Ashenhurst-Curtis (1957/1962) disjoint decomposition cleanly separates irreducible elementals (including disguised ones like Rothaus Bent-4, MAJ3, Threshold-3of4, MUX21, XOR4) from decomposable functionals across the historical corpus at 100.0% accuracy.",
+      "kill_criterion": "Any misclassification on the pinned historical corpus."
+    },
+    "VB_H2_quine_mccluskey_brine_collapse": {
+      "claim": "Applying explicit Brine nogood (don't-care) masks collapses disguised 'complex functionals' by >= 50.0% SOP literals via exact Quine-McCluskey minimization with 0.0% error on all legal reachable states.",
+      "kill_criterion": "Mean literal reduction < 50.0% or any legal-state mismatch."
+    },
+    "VB_H3_exact_npn222_and_tiny_vl_bytecode": {
+      "claim": "Exact enumeration over all 65,536 4-input Boolean functions reproduces exactly 222 NPN equivalence classes (Polya 1937; Shannon 1949), and lossless LUT4/NPN bytecode for our verified zero-mul Verilog library (OP_UMLAUT + NOISE_CUBE + ATOMIC_BRINE_SIEVE) packs into < 256 bytes raw with 100.0% bit-exact VM == Icarus Verilog parity and 0 FF / 0 mul under Yosys.",
+      "kill_criterion": "NPN count != 222, raw bytecode >= 256 B, any VM/Icarus mismatch, or >0 FF/mul."
+    },
+    "VB_H4_ngram_template_vs_shannon_random_wall": {
+      "claim": "A tiny lossy n-gram LUT-cut template dictionary + tacit hardware cube achieves strong compression & exact CEC-verified reuse on structured historical/Atlas circuits, while compression drops sharply on Shannon-random unstructured 4-input functions (confirming Shannon 1949 counting bound).",
+      "kill_criterion": "Structured circuits fail to compress better than Shannon-random circuits by >= 25 pp."
+    },
+    "VB_H5_honest_wall_lossy_bytecode_bitflip": {
+      "claim": "Flipping 1 single bit in a committed LUT4 truth table breaks Toggle-OFF=0.0 or Belnap (1,1) safety invariants on 100% of targeted safety gates, caught 100% by exhaustive CEC equivalence checking (proving lossy n-grams MUST stay proposal-only and VL commits strictly lossless).",
+      "kill_criterion": "Any safety bit-flip escapes CEC or fails to violate invariant."
+    },
+    "VB_H6_honest_wall_unguarded_brine_leak": {
+      "claim": "Executing a Brine-collapsed atomic funct on forbidden Brine inputs WITHOUT its fail-closed Brine guard silently emits wrong active outputs (> 0% silent leak), whereas pairing it with the 1-bit Brine guard gives 0.0% silent leaks.",
+      "kill_criterion": "If unguarded execution produces 0 leaks, Brine collapse was trivial/untested."
+    }
+  }
+}
