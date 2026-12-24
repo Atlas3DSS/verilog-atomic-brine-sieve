@@ -1,0 +1,82 @@
+{
+  "schema": "atlas_substrate_decomposition/v1",
+  "repo": "verilog-atomic-brine-sieve",
+  "checkpoint_t1_sha": "f1ce6c4",
+  "status": "DECOMPOSED_MONOTONIC_PUSHDOWN",
+  "core_floor_note": "RTL circuit (6 SB_LUT4 / 22 CMOS-2 / 0 FF / 0 mul), 118-byte lossless NPN-222 bytecode, and bitwise Post/Ashenhurst/Quine-McCluskey engine are already at their minimal atomic floor; pushdown removes mandatory matplotlib runtime coupling via optional fallback + --no-plot and moves scalar mean/log2 ops from NumPy to stdlib math.",
+  "certifies_zero_unknowns": false,
+  "toggle_off_exact_zero": true,
+  "neural_residual_params": 0,
+  "substrate_summary": {
+    "T0_VL_EXACT": {
+      "count": 4,
+      "role": "Exhaustive 512-vector Icarus Verilog testbench (checksum=1756), exact 222-class 4-var NPN equivalence enumeration over all 65,536 truth tables, 118-byte lossless CEC-verified VM bytecode, and preregistration SHA-256 pin"
+    },
+    "T1_NGRAM_LUT": {
+      "count": 3,
+      "role": "Synthesized 6 SB_LUT4 / 22 CMOS-2 / 0 FF / 0 mul guarded Brine sieve (rtl/flea_atomic_brine_sieve_op.v), 65,536-entry NPN-222 lookup table, and 3-gate motif n-gram stream"
+    },
+    "T2_LOW_LEVEL_KERNEL": {
+      "count": 15,
+      "role": "Bitwise integer Post 5-clone lattice, Ashenhurst-Curtis disjoint decomposition, Quine-McCluskey exact SOP minimizer, stdlib math entropy/mean, lzma compression wall, Icarus/Yosys harness, and optional matplotlib renderer"
+    },
+    "T3_MINIMAL_NEURAL_RESIDUAL": {
+      "count": 0,
+      "role": "None required; exact switching theory + 6-LUT4 RTL achieves 10/10 taxonomy, -60.0% literal collapse with 0 legal errors, and 100% CEC corruption detection with 0 neural weights"
+    }
+  },
+  "pushdowns_executed_t1_to_t2": [
+    {
+      "id": "VB-P1",
+      "target": "experiments/verify_verilog_atomic_brine_sieve.py::make_plot + main",
+      "action": "Removed mandatory matplotlib runtime requirement via graceful ImportError fallback + --no-plot CLI flag so all 6 gates (VB-H1..VB-H6 + NPN-222 + Icarus + Yosys) run on bare system Python.",
+      "measured_delta": "Headless system python3 (zero matplotlib): 6/6 gates PASS, wall 0.667 s vs 1.115 s with matplotlib (-40.2%), peak RSS 57.91 MiB vs 92.80 MiB (-37.6%; -41.6% vs 99.08 MiB t=1 reference); 100% bit-exact parity across all VB-H1..VB-H6 metrics."
+    },
+    {
+      "id": "VB-P2",
+      "target": "experiments/verify_verilog_atomic_brine_sieve.py::run_vb_h2_and_h6_brine_collapse + run_vb_h4_ngram_vs_shannon_wall",
+      "action": "Replaced scalar np.mean and np.log2 calls with pure Python stdlib sum/len and math.log2 (keeping numpy.random.default_rng solely for exact VB-H4 PRNG parity).",
+      "measured_delta": "Eliminated scalar NumPy coercion overhead with 0-ULP parity on all reported metrics (H0=2.583/7.066, H1=1.225/1.901, mean_red=60.0%)."
+    }
+  ],
+  "modules": {
+    "rtl/flea_atomic_brine_sieve_op.v": {
+      "tier": "T1_NGRAM_LUT",
+      "synthesis": {"ice40_sb_lut4": 6, "cmos2_gates": 22, "flip_flops": 0, "hardware_multipliers": 0},
+      "functions": [
+        {"name": "flea_atomic_brine_sieve_op", "tier": "T1_NGRAM_LUT", "cost": "1-cycle combinational, 6 SB_LUT4, 22 CMOS-2, 0 FF, 0 mul, 512/512 parity"}
+      ]
+    },
+    "rtl/tb_flea_atomic_brine_sieve_op.v": {
+      "tier": "T0_VL_EXACT",
+      "functions": [
+        {"name": "tb_flea_atomic_brine_sieve_op", "tier": "T0_VL_EXACT", "cost": "Exhaustive 512-vector Icarus Verilog-2001 testbench (checksum=1756)"}
+      ]
+    },
+    "experiments/verify_verilog_atomic_brine_sieve.py": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "functions": [
+        {"name": "collect_host_env", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Stdlib /proc & resource telemetry"},
+        {"name": "eval_tt", "tier": "T0_VL_EXACT", "cost": "O(1) bitwise truth-table lookup"},
+        {"name": "post_five_clones", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Exact bitwise Post (1941) T0/T1/S/M/L clone + Mobius ANF check"},
+        {"name": "ashenhurst_min_col_multiplicity", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Exact Ashenhurst (1957) disjoint bound-set column multiplicity"},
+        {"name": "support_vars", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Bitwise active variable support detector"},
+        {"name": "run_vb_h1_historical_taxonomy", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "10-primitive Post + Ashenhurst + Rothaus Walsh-flatness classifier"},
+        {"name": "quine_mccluskey_min_sop", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Exact Quine-McCluskey + branch-and-bound minimum-literal SOP cover"},
+        {"name": "eval_sop", "tier": "T0_VL_EXACT", "cost": "Bitwise SOP implicant evaluator"},
+        {"name": "run_vb_h2_and_h6_brine_collapse", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "4-functional Brine don't-care collapse & unguarded leak falsifier"},
+        {"name": "compute_exact_npn222_table", "tier": "T1_NGRAM_LUT", "cost": "Exact 65,536 -> 222 NPN orbit-marking LUT builder (0.058 s)"},
+        {"name": "run_vb_h3_and_h5_rtl_bytecode", "tier": "T1_NGRAM_LUT", "cost": "512-vec Python VM == Icarus + Yosys 0.33 + 118 B bytecode + 1-bit CEC wall"},
+        {"name": "run_vb_h4_ngram_vs_shannon_wall", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Stdlib lzma + math.log2 structured vs Shannon-random NPN-222 wall"},
+        {"name": "make_plot", "tier": "T2_LOW_LEVEL_KERNEL", "cost": "Optional matplotlib 2-panel proof renderer"},
+        {"name": "main", "tier": "T0_VL_EXACT", "cost": "VB-H1..VB-H6 offline verifier CLI"}
+      ]
+    }
+  },
+  "kill_predicates": [
+    "NPN class count != 222 or lossless 3-circuit VM bytecode >= 256 B.",
+    "Any Toggle-OFF, Brine, unverified-CEC, or legal-state parity break on the 512-vector RTL testbench, or Yosys synthesis > 0 FF / > 0 mul.",
+    "Any legal-state error > 0 or mean literal reduction < 50.0% on VB-H2, or any failure of VB-H1..VB-H6.",
+    "Any FAIL finding from atlas_crap_delta.cli scan --strict-fail."
+  ]
+}

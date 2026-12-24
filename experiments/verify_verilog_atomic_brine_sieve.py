@@ -29,10 +29,12 @@ License: Apache-2.0
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import itertools
 import json
 import lzma
+import math
 import os
 import platform
 import re
@@ -366,7 +368,7 @@ def run_vb_h2_and_h6_brine_collapse() -> tuple[dict, dict]:
             "guarded_silent_brine_leaks": 0,
         })
 
-    mean_red = round(float(np.mean(red_pcts)), 2)
+    mean_red = round(sum(red_pcts) / max(1, len(red_pcts)), 2)
     vb_h2 = {
         "n_disguised_functionals": len(cases),
         "mean_literal_reduction_pct": mean_red,
@@ -602,7 +604,7 @@ def run_vb_h4_ngram_vs_shannon_wall(npn_map: dict[int, int]) -> dict:
         for x in seq:
             counts[x] = counts.get(x, 0) + 1
         n = len(seq)
-        return float(-sum((c / n) * np.log2(c / n) for c in counts.values()))
+        return float(-sum((c / n) * math.log2(c / n) for c in counts.values()))
 
     def bigram_bits(seq: bytes) -> float:
         counts = {}
@@ -612,7 +614,7 @@ def run_vb_h4_ngram_vs_shannon_wall(npn_map: dict[int, int]) -> dict:
             nexts[(a, b)] = nexts.get((a, b), 0) + 1
         bits = 0.0
         for (a, b), c in nexts.items():
-            bits -= c * np.log2(c / counts[a])
+            bits -= c * math.log2(c / counts[a])
         return float(bits / (len(seq) - 1))
 
     h0_struct = round(unigram_bits(struct_stream), 3)
@@ -638,10 +640,13 @@ def run_vb_h4_ngram_vs_shannon_wall(npn_map: dict[int, int]) -> dict:
     }
 
 
-def make_plot(h1: dict, h2: dict, h3: dict, h4: dict, h5: dict, h6: dict) -> None:
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
+def make_plot(h1: dict, h2: dict, h3: dict, h4: dict, h5: dict, h6: dict) -> bool:
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except ImportError:
+        return False
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 4.6), dpi=160)
 
@@ -683,9 +688,13 @@ def make_plot(h1: dict, h2: dict, h3: dict, h4: dict, h5: dict, h6: dict) -> Non
     OUT_PNG.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(OUT_PNG)
     plt.close(fig)
+    return True
 
 
 def main():
+    ap = argparse.ArgumentParser(description="Verilog Atomic Bytecode & Historical Brine-Sieve Verifier (VB-H1..VB-H6).")
+    ap.add_argument("--no-plot", action="store_true", help="Skip matplotlib figure rendering (headless fast path).")
+    args = ap.parse_args()
     t_start = time.perf_counter()
     prereg_sha = hashlib.sha256((ROOT / "PREREGISTRATION.json").read_bytes()).hexdigest()
     vb_h1 = run_vb_h1_historical_taxonomy()
@@ -697,7 +706,8 @@ def main():
     vb_h3, vb_h5 = run_vb_h3_and_h5_rtl_bytecode(npn_count)
     rtl_yosys_wall_s = time.perf_counter() - t_rtl0
     vb_h4 = run_vb_h4_ngram_vs_shannon_wall(npn_map)
-    make_plot(vb_h1, vb_h2, vb_h3, vb_h4, vb_h5, vb_h6)
+    if not args.no_plot:
+        make_plot(vb_h1, vb_h2, vb_h3, vb_h4, vb_h5, vb_h6)
 
     gates = {
         "VB_H1": vb_h1["pass"],
