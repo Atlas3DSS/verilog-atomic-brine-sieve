@@ -2,6 +2,19 @@
   "schema": "verilog_atomic_brine_sieve/v1",
   "preregistration_sha256": "9a2f9b2f48a9b92b1bdfa73222f48f4ce98b83578f250b312887956a571dfd80",
   "certifies_zero_unknowns": false,
+  "host_environment": {
+    "cpu_model": "AMD Ryzen 9 5900XT 16-Core Processor",
+    "logical_cpus": 32,
+    "ram_total_gib": 62.69,
+    "os": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "python_version": "3.14.9",
+    "numpy_version": "2.5.5",
+    "wall_s_total": 1.158,
+    "npn222_enum_wall_s": 0.049,
+    "rtl_yosys_wall_s": 0.566,
+    "peak_rss_self_mib": 99.08,
+    "peak_rss_children_mib": 99.08
+  },
   "VB_H1_post_ashenhurst_taxonomy": {
     "n_primitives": 10,
     "correct": 10,

@@ -16,7 +16,7 @@ Two failure walls bound the mechanism directly: (1) flipping **`1` single bit** 
 |---|---|---|---|---|
 | **`VB-H1`** | Post (1941) + Ashenhurst–Curtis (1957/1962) + Rothaus (1976) classification on 10 historical/disguised primitives | **`100.0%`** (`10/10` exact; isolates disguised `THRESH34`, `EXACT2_4`, `ROTHAUS_BENT4`) | Any misclassification | `PASS` |
 | **`VB-H2`** | Quine–McCluskey Brine (don't-care) collapse on 4 disguised control functionals | **`-60.0%`** mean SOP literals (`-40.0%` to `-75.0%`), **`0`** legal-state errors | Mean `< 50.0%` or any legal error | `PASS` |
-| **`VB-H3`** | Exact 4-var NPN enumeration + lossless bytecode for 3 verified zero-mul circuits + 512-vec RTL parity | **`222`** exact NPN classes over `65,536` functions; **`118 B`** lossless bytecode (`28 SB_LUT4` total); **`512/512`** Icarus==Python (`checksum=1756`); **`6 SB_LUT4 / 22 CMOS-2 / 0 FF / 0 mul`** | `NPN != 222`, `>= 256 B`, parity break, or `>0` FF/mul | `PASS` |
+| **`VB-H3`** | Exact 4-var NPN enumeration + lossless bytecode for 3 verified zero-mul circuits + 512-vec RTL parity | **`222`** exact NPN classes over `65,536` functions (`0.049 s`); **`118 B`** lossless bytecode (`28 SB_LUT4` total); **`512/512`** Icarus==Python (`checksum=1756`); **`6 SB_LUT4 / 22 CMOS-2 / 0 FF / 0 mul`** (`0.566 s` RTL+Yosys; `Ryzen 9 5900XT`, `62.69 GiB` RAM, `99.08 MiB` peak RSS) | `NPN != 222`, `>= 256 B`, parity break, or `>0` FF/mul | `PASS` |
 | **`VB-H4`** | Structured recurring hardware NPN motifs vs Shannon-random 4-var stream (`510` LUT4 gates) | Structured **`180 B`** (`64.71%` savings, `H0=2.583 b/LUT`) vs Shannon-random **`572 B`** (`-12.16%`, `H0=7.066 b/LUT`) = **`+76.87 pp`** gap | Gap `< 25 pp` | `PASS` |
 | **`VB-H5`** | **Failure Wall #1:** `1`-bit corruption in committed Toggle-OFF LUT4 bytecode | **`120`** `Toggle-OFF = 0.0` violations from 1 bit flip; **`120/120` (`100.0%`)** caught by CEC | Any corruption escapes CEC | `PASS` |
 | **`VB-H6`** | **Failure Wall #2:** Executing Brine-collapsed atomic functs without the 1-bit Brine guard | **`28/33` (`84.85%`)** forbidden Brine inputs silently leak active outputs vs **`0/33`** guarded | `0` unguarded leaks (trivial test) | `PASS` |
@@ -64,4 +64,4 @@ python3 -B experiments/verify_verilog_atomic_brine_sieve.py
 sha256sum -c --quiet SHA256SUMS.txt
 ```
 
-Requires Python 3.10+, `numpy`, `matplotlib`, and optional `iverilog` + `yosys` for RTL exhaustive simulation and iCE40/CMOS2 synthesis.
+Requires Python 3.10+, `numpy`, `matplotlib`, and optional `iverilog` + `yosys` for RTL exhaustive simulation and iCE40/CMOS2 synthesis. Reference run (`results/verilog_atomic_brine_sieve_results.json`): `AMD Ryzen 9 5900XT 16-Core Processor` (`32` logical CPUs), `62.69 GiB` RAM, `Linux-6.8.0-149-generic-x86_64`, Python `3.14.9`, NumPy `2.5.5`, `iverilog 12.0`, `Yosys 0.33`; `NPN-222` enum `0.049 s`, Icarus/Yosys RTL verification `0.566 s`, total wall `1.158 s`, peak RSS `99.08 MiB`.

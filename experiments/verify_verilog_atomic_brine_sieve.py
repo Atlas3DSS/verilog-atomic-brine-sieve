@@ -33,10 +33,14 @@ import hashlib
 import itertools
 import json
 import lzma
+import os
+import platform
 import re
+import resource
 import shutil
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 import numpy as np
@@ -45,6 +49,38 @@ ROOT = Path(__file__).resolve().parent.parent
 RTL_DIR = ROOT / "rtl"
 OUT_JSON = ROOT / "results" / "verilog_atomic_brine_sieve_results.json"
 OUT_PNG = ROOT / "media" / "verilog_atomic_brine_sieve_proof.png"
+
+
+def collect_host_env(wall_s: float, npn222_wall_s: float, rtl_yosys_wall_s: float) -> dict:
+    cpu = platform.processor() or platform.machine()
+    try:
+        for ln in Path("/proc/cpuinfo").read_text(errors="ignore").splitlines():
+            if ln.startswith("model name"):
+                cpu = ln.split(":", 1)[1].strip()
+                break
+    except OSError:
+        pass
+    ram_gib = None
+    try:
+        for ln in Path("/proc/meminfo").read_text(errors="ignore").splitlines():
+            if ln.startswith("MemTotal:"):
+                ram_gib = round(int(ln.split()[1]) / (1024.0 * 1024.0), 2)
+                break
+    except OSError:
+        pass
+    return {
+        "cpu_model": cpu,
+        "logical_cpus": os.cpu_count(),
+        "ram_total_gib": ram_gib,
+        "os": platform.platform(),
+        "python_version": platform.python_version(),
+        "numpy_version": np.__version__,
+        "wall_s_total": round(wall_s, 3),
+        "npn222_enum_wall_s": round(npn222_wall_s, 3),
+        "rtl_yosys_wall_s": round(rtl_yosys_wall_s, 3),
+        "peak_rss_self_mib": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 2),
+        "peak_rss_children_mib": round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024.0, 2),
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -650,11 +686,16 @@ def make_plot(h1: dict, h2: dict, h3: dict, h4: dict, h5: dict, h6: dict) -> Non
 
 
 def main():
+    t_start = time.perf_counter()
     prereg_sha = hashlib.sha256((ROOT / "PREREGISTRATION.json").read_bytes()).hexdigest()
     vb_h1 = run_vb_h1_historical_taxonomy()
     vb_h2, vb_h6 = run_vb_h2_and_h6_brine_collapse()
+    t_npn0 = time.perf_counter()
     npn_count, npn_map = compute_exact_npn222_table()
+    npn222_wall_s = time.perf_counter() - t_npn0
+    t_rtl0 = time.perf_counter()
     vb_h3, vb_h5 = run_vb_h3_and_h5_rtl_bytecode(npn_count)
+    rtl_yosys_wall_s = time.perf_counter() - t_rtl0
     vb_h4 = run_vb_h4_ngram_vs_shannon_wall(npn_map)
     make_plot(vb_h1, vb_h2, vb_h3, vb_h4, vb_h5, vb_h6)
 
@@ -672,6 +713,7 @@ def main():
         "schema": "verilog_atomic_brine_sieve/v1",
         "preregistration_sha256": prereg_sha,
         "certifies_zero_unknowns": False,
+        "host_environment": collect_host_env(time.perf_counter() - t_start, npn222_wall_s, rtl_yosys_wall_s),
         "VB_H1_post_ashenhurst_taxonomy": vb_h1,
         "VB_H2_quine_mccluskey_brine_collapse": vb_h2,
         "VB_H3_npn222_and_vl_bytecode": vb_h3,
